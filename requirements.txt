@@ -1,0 +1,7 @@
+streamlit==1.42.2
+pydantic[email, timezone]==2.10.6
+pydantic-settings==2.8.0
+requests==2.32.3
+uvicorn==0.34.0
+streamlit-tags==1.2.8
+st-login-form==1.2.0
