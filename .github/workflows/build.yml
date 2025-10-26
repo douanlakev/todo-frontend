@@ -112,13 +112,13 @@ jobs:
 
       - name: Update helm values with new image tag
         run: |
-          cd app-helm/environments
+          cd todo-gitops/app-helm/environments
           echo "Updating $VALUES_FILE with tag $IMAGE_TAG"
           yq -i ".frontend.image.tag = \"$IMAGE_TAG\"" "$VALUES_FILE"
 
       - name: Commit and push changes
         run: |
-          cd app-helm/environments
+          cd todo-gitops/app-helm/environments
           git add .
           git commit -m "chore(${TARGET_BRANCH}): Update todo-frontend image tag to $IMAGE_TAG"
           git push
