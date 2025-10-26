@@ -156,6 +156,11 @@ def login():
     _, mid_co, _ = st.columns([1, 3, 1])
     st.text(" ")
     st.text(" ")
+    with mid_co:
+        st.markdown(
+            "<h3 style='color:green;'>👋 Bienvenue sur Todo App !</h3>",
+            unsafe_allow_html=True
+        )
     with mid_co.expander("**Authentification**"):
         create, sign = st.tabs(["📈 Create new account", "🗃 Login"])
         with create:

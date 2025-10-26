@@ -56,7 +56,8 @@ jobs:
 
       - name: Save data to file
         run: |
-          echo "image-tag=${{ steps.meta.outputs.tags }}" > output.txt
+          echo "image-name=${{ env.DOCKER_IMAGE_NAME }}" > output.txt
+          echo "image-tag=${{ github.sha }}" >> output.txt
 
       - name: Upload file as artifact
         uses: actions/upload-artifact@v4
@@ -77,7 +78,9 @@ jobs:
       - name: Checkout to gitops remote repository 
         run: |
           git clone https://${{ secrets.INFRA_REPO_USERNAME }}:${{ secrets.INFRA_REPO_TOKEN }}@${{ secrets.INFRA_REPO_URL }}
+          cd todo-gitops
           git config user.name "github-runner-frontend"
+          git config user.email "github-runner-frontend@users.noreply.github.com"
 
       - name: Download artifact from job1
         uses: actions/download-artifact@v4
@@ -110,13 +113,13 @@ jobs:
 
       - name: Update helm values with new image tag
         run: |
-          cd app-helm/environments
+          cd todo-gitops/app-helm/environments
           echo "Updating $VALUES_FILE with tag $IMAGE_TAG"
           yq -i ".frontend.image.tag = \"$IMAGE_TAG\"" "$VALUES_FILE"
 
       - name: Commit and push changes
         run: |
-          cd app-helm/environments
+          cd todo-gitops/app-helm/environments
           git add .
           git commit -m "chore(${TARGET_BRANCH}): Update todo-frontend image tag to $IMAGE_TAG"
           git push
